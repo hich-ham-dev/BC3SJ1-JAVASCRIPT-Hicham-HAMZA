@@ -52,11 +52,11 @@ const BookList = () => {
                     <tbody>
                         {books.map(book => (
                             <tr key={book.id}>
-                                <td><img className="book-image" src={book.photo_url} alt={book.titre} /></td>
-                                <td>{book.titre}</td>
-                                <td>{book.auteur}</td>
-                                <td>{book.date_publication}</td>
-                                <td>{book.statut}</td>
+                                <td><img className="book-image" src={book.cover} alt={book.title} /></td>
+                                <td>{book.title}</td>
+                                <td>{book.author}</td>
+                                <td>{book.publicationDate}</td>
+                                <td>{book.status}</td>
                                 <td><a href={`${base}book/${book.id}`}>Voir les détails</a></td>
                             </tr>
                         ))}
