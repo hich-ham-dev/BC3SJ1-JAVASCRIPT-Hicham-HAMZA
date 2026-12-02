@@ -21,8 +21,8 @@ const base = import.meta.env.VITE_BASE_URL || '/'
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    name,
-                    prenom,
+                    lastName: name,
+                    firstName: prenom,
                     email,
                     password
                 }),
