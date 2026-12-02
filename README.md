@@ -81,10 +81,12 @@ Le certificat étant auto-signé, ouvrir une première fois https://localhost:30
 
 ## Lancement
 
+### En développement
+
 Dans deux terminaux :
 
 ```shell
-node app.js
+npm run dev
 ```
 
 ```shell
@@ -92,10 +94,22 @@ cd client
 npm run dev
 ```
 
+`npm run dev` à la racine lance le serveur avec nodemon (redémarrage automatique à chaque modification).
+
 | URL | Rôle |
 |---|---|
 | http://localhost:5173 | Front React (serveur de dev Vite) |
 | https://localhost:3000 | API (et front buildé après `npm run build` dans `client/`) |
+
+### En production
+
+```shell
+cd client && npm run build && cd ..
+npm ci --omit=dev
+NODE_ENV=production npm start
+```
+
+Le front buildé (`webpub/`) est servi par Express sur la même origine que l'API. `NODE_ENV=production` active HSTS et désactive les origines CORS de développement.
 
 ### Comptes de démonstration
 

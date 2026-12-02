@@ -14,8 +14,11 @@ for (const key of required) {
 }
 
 const root = path.join(__dirname, '../..')
+const isProduction = process.env.NODE_ENV === 'production'
+const devCorsOrigins = 'https://localhost:3000,http://localhost:5173,https://localhost:5173'
 
 module.exports = {
+    isProduction,
     port: Number(process.env.PORT) || 3000,
     jwtSecret: process.env.JWT_SECRET,
     db: {
@@ -24,12 +27,16 @@ module.exports = {
         password: process.env.DB_PASSWORD || '',
         database: process.env.DB_NAME,
     },
-    corsOrigins: (process.env.CORS_ORIGINS || 'https://localhost:3000,http://localhost:5173,https://localhost:5173')
+    corsOrigins: (process.env.CORS_ORIGINS ?? (isProduction ? '' : devCorsOrigins))
         .split(',')
-        .map(origin => origin.trim()),
+        .map(origin => origin.trim())
+        .filter(Boolean),
     ssl: {
         key: path.resolve(root, process.env.SSL_KEY || 'certs/key.pem'),
         cert: path.resolve(root, process.env.SSL_CERT || 'certs/cert.pem'),
+    },
+    rateLimit: {
+        apiMax: Number(process.env.RATE_LIMIT_API_MAX) || 300,
     },
     mail: {
         host: process.env.SMTP_HOST,
