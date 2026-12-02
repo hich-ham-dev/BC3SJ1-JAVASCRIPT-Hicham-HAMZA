@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { formatDate } from '../utils/formatDate';
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const BookDetails = () => {
@@ -7,14 +8,20 @@ const BookDetails = () => {
     const navigate = useNavigate()
     const [book, setBook] = useState(null)
     const [userRole, setUserRole] = useState('')
+    const [message, setMessage] = useState('')
+    const [error, setError] = useState('')
 
-    useEffect(() => {
+    const fetchBook = () => {
         fetch(`${base}api/books/${bookId}`, {
             credentials: 'include'
         })
             .then(response => response.ok ? response.json() : null)
             .then(data => setBook(data))
             .catch(error => console.error('Erreur:', error));
+    }
+
+    useEffect(() => {
+        fetchBook()
 
         fetch(base+'api/users/user-role', {
             credentials: 'include'
@@ -36,9 +43,37 @@ const BookDetails = () => {
         console.log('Supprimer le livre:', bookId);
     };
 
+    const handleBorrow = async () => {
+        setMessage('')
+        setError('')
+
+        try {
+            const response = await fetch(base+'api/loans', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ bookId: book.id }),
+                credentials: 'include'
+            })
+            const data = await response.json()
+
+            if (response.ok) {
+                setMessage(`Livre emprunté ! À rendre au plus tard le ${formatDate(data.dueDate)}.`)
+                fetchBook()
+            } else {
+                setError(data.message || 'Une erreur est survenue')
+            }
+        } catch (err) {
+            setError('Une erreur est survenue')
+        }
+    }
+
     if (!book) {
         return <p>Livre non trouvé</p>;
     }
+
+    const isLoggedIn = Boolean(userRole) && userRole !== 'Guest'
 
     return (
         <div className="container">
@@ -49,9 +84,15 @@ const BookDetails = () => {
                 <p>Année de publication : {book.publicationDate}</p>
                 <p>ISBN : {book.isbn}</p>
                 <p>URL de l'image : {book.cover}</p>
+                <p>Statut : {book.status}</p>
             </div>
+            {message && <p>{message}</p>}
+            {error && <p className="error-message">{error}</p>}
             <div className="back-button">
                 <button onClick={handleBack}>Retour à la liste des livres</button>
+                {isLoggedIn && book.status === 'disponible' && (
+                    <button onClick={handleBorrow}>Emprunter</button>
+                )}
                 {userRole === 'admin' && (
                     <>
                         <button onClick={handleEdit}>Modifier le livre</button>
