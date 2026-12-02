@@ -29,6 +29,15 @@ async function findById(id) {
     return rows[0] ? toBook(rows[0]) : null
 }
 
+async function findByIdForUpdate(id, db) {
+    const [rows] = await db.execute(`SELECT ${COLUMNS} FROM livres WHERE id = ? FOR UPDATE`, [id])
+    return rows[0] ? toBook(rows[0]) : null
+}
+
+async function updateStatus(id, status, db = pool) {
+    await db.execute('UPDATE livres SET statut = ? WHERE id = ?', [status, id])
+}
+
 async function create(book) {
     const [result] = await pool.execute(
         'INSERT INTO livres (titre, auteur, date_publication, isbn, description, statut, photo_url) VALUES (?, ?, ?, ?, ?, ?, ?)',
@@ -53,4 +62,4 @@ async function count() {
     return rows[0].total
 }
 
-module.exports = { findAll, findById, create, update, remove, count }
+module.exports = { findAll, findById, findByIdForUpdate, updateStatus, create, update, remove, count }
