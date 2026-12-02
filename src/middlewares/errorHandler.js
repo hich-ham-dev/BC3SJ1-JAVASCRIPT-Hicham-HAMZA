@@ -1,3 +1,8 @@
+const BODY_PARSER_MESSAGES = {
+    'entity.too.large': 'Requête trop volumineuse',
+    'entity.parse.failed': 'JSON invalide',
+}
+
 function errorHandler(err, req, res, next) {
     const status = err.status || 500
 
@@ -6,7 +11,7 @@ function errorHandler(err, req, res, next) {
     }
 
     res.status(status).json({
-        message: status >= 500 ? 'Erreur serveur' : err.message,
+        message: status >= 500 ? 'Erreur serveur' : BODY_PARSER_MESSAGES[err.type] ?? err.message,
     })
 }
 
