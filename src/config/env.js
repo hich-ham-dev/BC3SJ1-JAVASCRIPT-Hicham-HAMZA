@@ -31,4 +31,15 @@ module.exports = {
         key: path.resolve(root, process.env.SSL_KEY || 'certs/key.pem'),
         cert: path.resolve(root, process.env.SSL_CERT || 'certs/cert.pem'),
     },
+    mail: {
+        host: process.env.SMTP_HOST,
+        port: Number(process.env.SMTP_PORT) || 587,
+        user: process.env.SMTP_USER,
+        password: process.env.SMTP_PASSWORD,
+        from: process.env.MAIL_FROM || 'Bibliothèque <no-reply@bibliotheque.local>',
+    },
+    reminders: {
+        cron: process.env.REMINDER_CRON || '0 9 * * *',
+        timezone: process.env.REMINDER_TIMEZONE || 'Europe/Paris',
+    },
 }
