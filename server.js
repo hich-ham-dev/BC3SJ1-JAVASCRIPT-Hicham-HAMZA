@@ -19,8 +19,13 @@ function authenticateToken(req, res, next) {
         next()
     })
 }
+// Origines autorisées : le serveur lui-même + le serveur de dev Vite
+const allowedOrigins = (process.env.CORS_ORIGINS
+    || 'https://localhost:3000,http://localhost:5173,https://localhost:5173')
+    .split(',').map(o => o.trim())
+
 const corsOptions = {
-    origin: 'https://exam.andragogy.fr',
+    origin: allowedOrigins,
     methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
     credentials: true,
     optionsSuccessStatus: 204
