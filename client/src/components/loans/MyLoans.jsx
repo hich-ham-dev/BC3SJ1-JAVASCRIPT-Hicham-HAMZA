@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { formatDate } from '../utils/formatDate'
-import './../styles/booklist.css'
-import './../styles/loans.css'
+import { formatDate } from '../../utils/formatDate'
+import '../books/booklist.css'
+import './loans.css'
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const MyLoans = () => {

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import './../styles/booklist.css'
+import './booklist.css'
 
 const BookList = () => {
     const navigate = useNavigate()

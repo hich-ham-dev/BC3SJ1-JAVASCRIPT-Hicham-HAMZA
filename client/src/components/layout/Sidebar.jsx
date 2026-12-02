@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import './../styles/sidebar.css'
+import './sidebar.css'
 const base = import.meta.env.VITE_BASE_URL || '/'
 
 const Sidebar = ({userT}) => {
