@@ -10,7 +10,7 @@ async function register({ lastName, firstName, email, password, role }) {
 }
 
 async function login(email, password) {
-    const user = await userRepository.findByEmailWithPassword(email)
+    const user = await userRepository.findCredentialsByEmail(email)
     if (!user) {
         throw new HttpError(400, 'Utilisateur non trouvé')
     }

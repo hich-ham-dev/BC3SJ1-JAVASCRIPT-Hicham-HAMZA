@@ -1,5 +1,7 @@
 const pool = require('../db/pool')
 
+const COLUMNS = 'id, titre, auteur, date_publication, isbn, description, statut, photo_url'
+
 function toBook(row) {
     return {
         id: row.id,
@@ -18,17 +20,17 @@ function toColumns(book) {
 }
 
 async function findAll() {
-    const [rows] = await pool.query('SELECT * FROM livres')
+    const [rows] = await pool.execute(`SELECT ${COLUMNS} FROM livres`)
     return rows.map(toBook)
 }
 
 async function findById(id) {
-    const [rows] = await pool.query('SELECT * FROM livres WHERE id = ?', [id])
+    const [rows] = await pool.execute(`SELECT ${COLUMNS} FROM livres WHERE id = ?`, [id])
     return rows[0] ? toBook(rows[0]) : null
 }
 
 async function create(book) {
-    const [result] = await pool.query(
+    const [result] = await pool.execute(
         'INSERT INTO livres (titre, auteur, date_publication, isbn, description, statut, photo_url) VALUES (?, ?, ?, ?, ?, ?, ?)',
         toColumns(book)
     )
@@ -36,18 +38,18 @@ async function create(book) {
 }
 
 async function update(id, book) {
-    await pool.query(
+    await pool.execute(
         'UPDATE livres SET titre = ?, auteur = ?, date_publication = ?, isbn = ?, description = ?, statut = ?, photo_url = ? WHERE id = ?',
         [...toColumns(book), id]
     )
 }
 
 async function remove(id) {
-    await pool.query('DELETE FROM livres WHERE id = ?', [id])
+    await pool.execute('DELETE FROM livres WHERE id = ?', [id])
 }
 
 async function count() {
-    const [rows] = await pool.query('SELECT COUNT(*) AS total FROM livres')
+    const [rows] = await pool.execute('SELECT COUNT(*) AS total FROM livres')
     return rows[0].total
 }
 
