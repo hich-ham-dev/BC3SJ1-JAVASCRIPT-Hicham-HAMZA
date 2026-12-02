@@ -1,6 +1,6 @@
 const authService = require('../services/authService')
 
-const cookieOptions = { httpOnly: true, secure: true, sameSite: 'lax' }
+const cookieOptions = { httpOnly: true, secure: true, sameSite: 'strict' }
 
 async function register(req, res) {
     await authService.register(req.body)
