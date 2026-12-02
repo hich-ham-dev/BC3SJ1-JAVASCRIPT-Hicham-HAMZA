@@ -32,6 +32,11 @@ async function findCredentialsByEmail(email) {
     return { ...user, passwordHash: mot_de_passe }
 }
 
+async function findIdByEmail(email) {
+    const [rows] = await pool.execute('SELECT id FROM utilisateurs WHERE email = ?', [email])
+    return rows[0]?.id ?? null
+}
+
 async function create(user) {
     const [result] = await pool.execute(
         'INSERT INTO utilisateurs (nom, prenom, email, mot_de_passe, role) VALUES (?, ?, ?, ?, ?)',
@@ -52,4 +57,4 @@ async function count() {
     return rows[0].total
 }
 
-module.exports = { findAll, findById, findCredentialsByEmail, create, update, count }
+module.exports = { findAll, findById, findCredentialsByEmail, findIdByEmail, create, update, count }
