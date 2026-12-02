@@ -39,8 +39,28 @@ const BookDetails = () => {
         navigate(`/edit_book/${bookId}`);
     };
 
-    const handleDelete = () => {
-        console.log('Supprimer le livre:', bookId);
+    const handleDelete = async () => {
+        if (!window.confirm(`Supprimer « ${book.title} » ?`)) {
+            return
+        }
+        setMessage('')
+        setError('')
+
+        try {
+            const response = await fetch(`${base}api/books/${bookId}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            })
+
+            if (response.ok) {
+                navigate('/books')
+            } else {
+                const data = await response.json()
+                setError(data.message || 'Une erreur est survenue')
+            }
+        } catch (err) {
+            setError('Une erreur est survenue')
+        }
     };
 
     const handleBorrow = async () => {
