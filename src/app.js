@@ -1,10 +1,9 @@
 const path = require('path')
 const express = require('express')
-const cors = require('cors')
 const cookieParser = require('cookie-parser')
 
-const { corsOrigins } = require('./config/env')
 const securityHeaders = require('./middlewares/securityHeaders')
+const corsPolicy = require('./middlewares/corsPolicy')
 const errorHandler = require('./middlewares/errorHandler')
 const HttpError = require('./utils/HttpError')
 const authRoutes = require('./routes/authRoutes')
@@ -17,7 +16,7 @@ const app = express()
 const publicDir = path.join(__dirname, '../webpub')
 
 app.use(securityHeaders)
-app.use(cors({ origin: corsOrigins, credentials: true }))
+app.use(corsPolicy)
 app.use(express.json())
 app.use(cookieParser())
 
