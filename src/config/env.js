@@ -35,6 +35,9 @@ module.exports = {
         key: path.resolve(root, process.env.SSL_KEY || 'certs/key.pem'),
         cert: path.resolve(root, process.env.SSL_CERT || 'certs/cert.pem'),
     },
+    rateLimit: {
+        apiMax: Number(process.env.RATE_LIMIT_API_MAX) || 300,
+    },
     mail: {
         host: process.env.SMTP_HOST,
         port: Number(process.env.SMTP_PORT) || 587,
