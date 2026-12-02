@@ -10,7 +10,7 @@ const EditBook = () => {
         title: '',
         author: '',
         description: '',
-        date_publication: '',
+        publicationDate: '',
         isbn: ''
     });
     const [errors, setErrors] = useState([]);
@@ -39,7 +39,7 @@ const EditBook = () => {
         setSuccess(false);
 
         try {
-            const response = await fetch(`/api/books/${bookId}`, {
+            const response = await fetch(`${base}api/books/${bookId}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json'
@@ -53,7 +53,7 @@ const EditBook = () => {
                 setTimeout(() => navigate('/books'), 2000); // Redirect after 2 seconds
             } else {
                 const errorData = await response.json();
-                setErrors(errorData.errors || ['Une erreur est survenue']);
+                setErrors([errorData.message || 'Une erreur est survenue']);
             }
         } catch (error) {
             setErrors([error.message]);
@@ -105,11 +105,11 @@ const EditBook = () => {
                     required
                 />
                 <br />
-                <label htmlFor="date_publication">Date de Publication :</label>
+                <label htmlFor="publicationDate">Date de Publication :</label>
                 <input
                     type="date"
-                    name="date_publication"
-                    value={book.date_publication}
+                    name="publicationDate"
+                    value={book.publicationDate}
                     onChange={handleChange}
                     required
                 />

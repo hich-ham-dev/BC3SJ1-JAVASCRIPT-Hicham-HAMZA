@@ -12,8 +12,8 @@ const BookDetails = () => {
         fetch(`${base}api/books/${bookId}`, {
             credentials: 'include'
         })
-            .then(response => response.json())
-            .then(data => setBook(data[0]))
+            .then(response => response.ok ? response.json() : null)
+            .then(data => setBook(data))
             .catch(error => console.error('Erreur:', error));
 
         fetch(base+'api/users/user-role', {
@@ -43,12 +43,12 @@ const BookDetails = () => {
     return (
         <div className="container">
             <div className="details">
-                <h3>{book.titre}</h3>
-                <img className="book-image" src={book.photo_url} alt={book.titre} />
-                <p>Auteur : {book.auteur}</p>
-                <p>Année de publication : {book.date_publication}</p>
+                <h3>{book.title}</h3>
+                <img className="book-image" src={book.cover} alt={book.title} />
+                <p>Auteur : {book.author}</p>
+                <p>Année de publication : {book.publicationDate}</p>
                 <p>ISBN : {book.isbn}</p>
-                <p>URL de l'image : {book.photo_url}</p>
+                <p>URL de l'image : {book.cover}</p>
             </div>
             <div className="back-button">
                 <button onClick={handleBack}>Retour à la liste des livres</button>

@@ -21,7 +21,7 @@ const AddBook = () => {
             title,
             author,
             description,
-            date_publication: datePublication,
+            publicationDate: datePublication,
             isbn
         }
 
@@ -45,7 +45,7 @@ const AddBook = () => {
                 setIsbn('')
             } else {
                 const errorData = await response.json()
-                setErrors(errorData.errors || ['Une erreur est survenue'])
+                setErrors([errorData.message || 'Une erreur est survenue'])
             }
         } catch (error) {
             setErrors([error.message])
@@ -105,10 +105,10 @@ const AddBook = () => {
                             required
                         />
                         <br />
-                        <label htmlFor="date_publication">Date de Publication :</label>
+                        <label htmlFor="publicationDate">Date de Publication :</label>
                         <input
                             type="date"
-                            name="date_publication"
+                            name="publicationDate"
                             value={datePublication}
                             onChange={(e) => setDatePublication(e.target.value)}
                             required
