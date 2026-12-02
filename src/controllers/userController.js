@@ -5,11 +5,11 @@ async function list(req, res) {
 }
 
 async function show(req, res) {
-    res.json(await userService.getById(req.params.id))
+    res.json(await userService.getById(req.params.id, req.user))
 }
 
 async function update(req, res) {
-    res.json(await userService.update(req.params.id, req.body))
+    res.json(await userService.update(req.params.id, req.body, req.user))
 }
 
 function role(req, res) {
