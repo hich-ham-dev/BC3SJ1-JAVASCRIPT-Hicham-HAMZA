@@ -44,6 +44,24 @@ async function findByUserIdWithBook(userId) {
     }))
 }
 
+async function findActiveWithUserAndBook() {
+    const [rows] = await pool.execute(
+        `SELECT e.id, e.utilisateur_id, e.livre_id, e.date_emprunt, e.date_retour_prevue, e.date_retour_effective,
+                DATEDIFF(e.date_retour_prevue, CURDATE()) AS jours_restants,
+                u.prenom, u.email, l.titre
+         FROM emprunts e
+         JOIN utilisateurs u ON u.id = e.utilisateur_id
+         JOIN livres l ON l.id = e.livre_id
+         WHERE e.date_retour_effective IS NULL`
+    )
+    return rows.map(row => ({
+        ...toLoan(row),
+        daysLeft: row.jours_restants,
+        user: { firstName: row.prenom, email: row.email },
+        book: { title: row.titre },
+    }))
+}
+
 async function create({ userId, bookId, durationDays }, db = pool) {
     const [result] = await db.execute(
         `INSERT INTO emprunts (utilisateur_id, livre_id, date_emprunt, date_retour_prevue)
@@ -57,4 +75,4 @@ async function markReturned(id, db = pool) {
     await db.execute('UPDATE emprunts SET date_retour_effective = CURDATE() WHERE id = ?', [id])
 }
 
-module.exports = { findByIdForUpdate, findActiveByBookId, findByUserIdWithBook, create, markReturned }
+module.exports = { findByIdForUpdate, findActiveByBookId, findByUserIdWithBook, findActiveWithUserAndBook, create, markReturned }
