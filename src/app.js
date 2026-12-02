@@ -6,6 +6,7 @@ const cookieParser = require('cookie-parser')
 const { corsOrigins } = require('./config/env')
 const errorHandler = require('./middlewares/errorHandler')
 const HttpError = require('./utils/HttpError')
+const bookRoutes = require('./routes/bookRoutes')
 
 const legacyRouter = require('../server')
 
@@ -16,6 +17,7 @@ app.use(cors({ origin: corsOrigins, credentials: true }))
 app.use(express.json())
 app.use(cookieParser())
 
+app.use('/api/books', bookRoutes)
 app.use(legacyRouter)
 app.use('/api', (req, res, next) => next(new HttpError(404, 'Route introuvable')))
 

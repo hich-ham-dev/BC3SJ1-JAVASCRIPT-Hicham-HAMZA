@@ -1,5 +1,4 @@
 const express = require('express')
-const booksrouter = require('./router/books')
 const usersRouter = require('./router/users')
 const jwt = require('jsonwebtoken')
 const db = require('./services/database')
@@ -17,7 +16,6 @@ function authenticateToken(req, res, next) {
 }
 
 const router = express.Router()
-router.use('/api/books', booksrouter);
 router.use('/api/users', usersRouter);
 
 router.post('/api/logout', (req, res) => {

@@ -5,6 +5,7 @@ const pool = mysql.createPool({
     ...db,
     waitForConnections: true,
     connectionLimit: 10,
+    dateStrings: ['DATE'],
 })
 
 module.exports = pool
