@@ -1,17 +1,12 @@
 const mysql = require('mysql2')
+const { db: dbConfig } = require('../src/config/env')
 
-const db = mysql.createConnection({
-    host: 'localhost',
-    user: 'libr',
-    password: 'NIEN97BF21OZEFJOZEO',
-    database: 'library'
-})
+const db = mysql.createConnection(dbConfig)
 
 db.connect((err) => {
     if (err) {
         throw err
     }
-    console.log('Database Connected !')
 })
 
 module.exports = db
