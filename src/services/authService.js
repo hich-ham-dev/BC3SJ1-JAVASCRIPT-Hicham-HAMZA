@@ -3,13 +3,15 @@ const jwt = require('jsonwebtoken')
 const userRepository = require('../repositories/userRepository')
 const { jwtSecret } = require('../config/env')
 const HttpError = require('../utils/HttpError')
-const { requireFields, requireEmail } = require('../utils/validation')
+const { requireFields, requireEmail, requireStrongPassword } = require('../utils/validation')
 
 const DEFAULT_ROLE = 'utilisateur'
+const USER_PASSWORD_MIN_LENGTH = 12
 
 async function register(data) {
     requireFields(data, ['lastName', 'firstName', 'email', 'password'])
     requireEmail(data.email)
+    requireStrongPassword(data.password, USER_PASSWORD_MIN_LENGTH)
 
     if (await userRepository.findIdByEmail(data.email)) {
         throw new HttpError(409, 'Cet email est déjà utilisé')

@@ -48,4 +48,25 @@ function requireHttpUrl(field, value) {
     }
 }
 
-module.exports = { requireFields, requireEmail, requireId, requireMaxLength, requireDate, requireHttpUrl }
+const PASSWORD_MAX_BYTES = 72
+const PASSWORD_RULES = [
+    { label: 'une minuscule', test: password => /[a-z]/.test(password) },
+    { label: 'une majuscule', test: password => /[A-Z]/.test(password) },
+    { label: 'un chiffre', test: password => /[0-9]/.test(password) },
+    { label: 'un caractère spécial parmi #?!@$%^&*-\'+()_[]', test: password => /[#?!@$%^&*\-'+()_[\]]/.test(password) },
+]
+
+function requireStrongPassword(password, minLength) {
+    const missing = PASSWORD_RULES.filter(rule => !rule.test(password)).map(rule => rule.label)
+    if (password.length < minLength) {
+        missing.unshift(`${minLength} caractères minimum`)
+    }
+    if (missing.length > 0) {
+        throw new HttpError(400, `Mot de passe trop faible : ${missing.join(', ')}`)
+    }
+    if (Buffer.byteLength(password, 'utf8') > PASSWORD_MAX_BYTES) {
+        throw new HttpError(400, `Mot de passe trop long : ${PASSWORD_MAX_BYTES} octets maximum`)
+    }
+}
+
+module.exports = { requireFields, requireEmail, requireId, requireMaxLength, requireDate, requireHttpUrl, requireStrongPassword }
