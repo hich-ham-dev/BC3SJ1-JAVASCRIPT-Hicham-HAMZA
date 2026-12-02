@@ -46,4 +46,9 @@ async function remove(id) {
     await pool.query('DELETE FROM livres WHERE id = ?', [id])
 }
 
-module.exports = { findAll, findById, create, update, remove }
+async function count() {
+    const [rows] = await pool.query('SELECT COUNT(*) AS total FROM livres')
+    return rows[0].total
+}
+
+module.exports = { findAll, findById, create, update, remove, count }
