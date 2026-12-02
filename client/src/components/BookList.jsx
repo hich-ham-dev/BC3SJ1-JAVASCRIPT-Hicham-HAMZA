@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './../styles/booklist.css'
 
 const BookList = () => {
@@ -57,7 +57,7 @@ const BookList = () => {
                                 <td>{book.author}</td>
                                 <td>{book.publicationDate}</td>
                                 <td>{book.status}</td>
-                                <td><a href={`${base}book/${book.id}`}>Voir les détails</a></td>
+                                <td><Link to={`/book/${book.id}`}>Voir les détails</Link></td>
                             </tr>
                         ))}
                     </tbody>
