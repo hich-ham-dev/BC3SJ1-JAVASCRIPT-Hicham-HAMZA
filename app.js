@@ -5,6 +5,7 @@ const https = require('https')
 const config = require('./src/config/env')
 const app = require('./src/app')
 const pool = require('./src/db/pool')
+const { startReminderJob } = require('./src/jobs/reminderJob')
 
 function createServer() {
     const { key, cert } = config.ssl
@@ -22,6 +23,7 @@ pool.query('SELECT 1')
         server.listen(config.port, () => {
             console.info(`server démarré sur ${protocol}://localhost:${config.port}`)
         })
+        startReminderJob()
     })
     .catch((err) => {
         console.error('Connexion à la base impossible :', err.message)

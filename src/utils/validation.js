@@ -15,4 +15,12 @@ function requireEmail(email) {
     }
 }
 
-module.exports = { requireFields, requireEmail }
+function requireId(value) {
+    const id = Number(value)
+    if (!Number.isInteger(id) || id <= 0) {
+        throw new HttpError(400, 'Identifiant invalide')
+    }
+    return id
+}
+
+module.exports = { requireFields, requireEmail, requireId }
