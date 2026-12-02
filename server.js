@@ -19,7 +19,7 @@ const router = express.Router()
 router.use('/api/users', usersRouter);
 
 router.post('/api/logout', (req, res) => {
-    req.session.destroy();
+    res.clearCookie('token', { httpOnly: true, secure: true, sameSite: 'lax' });
     res.json({ message: 'Déconnexion réussie' });
 });
 
