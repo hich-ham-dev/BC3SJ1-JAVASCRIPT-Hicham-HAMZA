@@ -4,7 +4,7 @@ const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const db = require('./../services/database')
 
-const JWT_SECRET = "HelloThereImObiWan"
+const JWT_SECRET = process.env.JWT_SECRET
 
 function authenticateToken(req, res, next) {
     const token = req.cookies.token
@@ -78,7 +78,7 @@ router
         const token = jwt.sign({ id: user.id, email: user.email, role: user.role }, JWT_SECRET, { expiresIn: '2h' })
         res.cookie('token', token, {
             httpOnly: true,
-            secure: false, // Utiliser 'true' si HTTPS
+            secure: true,
             sameSite: 'lax'
         })
         res.json({ token })

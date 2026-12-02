@@ -8,7 +8,7 @@ const cookieParser = require('cookie-parser')
 const jwt = require('jsonwebtoken')
 const db = require('./services/database')
 
-const JWT_SECRET = "HelloThereImObiWan"
+const JWT_SECRET = process.env.JWT_SECRET
 function authenticateToken(req, res, next) {
     const token = req.cookies.token
     if (!token) return res.sendStatus(401)
