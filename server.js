@@ -1,10 +1,6 @@
 const express = require('express')
-const bodyParser = require('body-parser')
 const booksrouter = require('./router/books')
 const usersRouter = require('./router/users')
-const cors = require('cors')
-const path = require('path')
-const cookieParser = require('cookie-parser')
 const jwt = require('jsonwebtoken')
 const db = require('./services/database')
 
@@ -19,22 +15,8 @@ function authenticateToken(req, res, next) {
         next()
     })
 }
-// Origines autorisées : le serveur lui-même + le serveur de dev Vite
-const allowedOrigins = (process.env.CORS_ORIGINS
-    || 'https://localhost:3000,http://localhost:5173,https://localhost:5173')
-    .split(',').map(o => o.trim())
-
-const corsOptions = {
-    origin: allowedOrigins,
-    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE',
-    credentials: true,
-    optionsSuccessStatus: 204
-}
 
 const router = express.Router()
-router.use(bodyParser.json());
-router.use(cors(corsOptions));
-router.use(cookieParser());
 router.use('/api/books', booksrouter);
 router.use('/api/users', usersRouter);
 
@@ -65,19 +47,6 @@ router.get('/api/statistics', (req, res) => {
             });
         });
     });
-});
-
-router.use('/', express.static(path.join(__dirname, "./webpub")))
-router.use(express.static(path.join(__dirname, "./webpub")))
-router.use('/*', (_, res) => {
-    res.sendFile(
-        path.join(__dirname, "./webpub/index.html")
-    );
-})
-router.get("*", (_, res) => {
-    res.sendFile(
-        path.join(__dirname, "./webpub/index.html")
-    );
 });
 
 module.exports = router;

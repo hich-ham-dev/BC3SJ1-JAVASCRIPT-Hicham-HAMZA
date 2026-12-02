@@ -1,0 +1,27 @@
+const path = require('path')
+const express = require('express')
+const cors = require('cors')
+const cookieParser = require('cookie-parser')
+
+const { corsOrigins } = require('./config/env')
+const errorHandler = require('./middlewares/errorHandler')
+const HttpError = require('./utils/HttpError')
+
+const legacyRouter = require('../server')
+
+const app = express()
+const publicDir = path.join(__dirname, '../webpub')
+
+app.use(cors({ origin: corsOrigins, credentials: true }))
+app.use(express.json())
+app.use(cookieParser())
+
+app.use(legacyRouter)
+app.use('/api', (req, res, next) => next(new HttpError(404, 'Route introuvable')))
+
+app.use(express.static(publicDir))
+app.get('/{*splat}', (req, res) => res.sendFile(path.join(publicDir, 'index.html')))
+
+app.use(errorHandler)
+
+module.exports = app
